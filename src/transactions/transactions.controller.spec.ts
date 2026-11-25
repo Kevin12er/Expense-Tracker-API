@@ -47,7 +47,12 @@ describe('TransactionsController', () => {
   });
 
   it('create() memanggil service.create dengan userId dari JWT', async () => {
-    const dto = { description: 'Kopi', amount: 20000, categoryId: 'cat-1', accountId: 'acc-1' };
+    const dto = {
+      description: 'Kopi',
+      amount: 20000,
+      categoryId: 'cat-1',
+      accountId: 'acc-1',
+    };
     mockTransactionsService.create.mockResolvedValue({ id: 'tx-1', ...dto });
 
     const result = await controller.create(dto, mockRequest as any);
