@@ -76,7 +76,7 @@ describe('AccountService', () => {
   //--------- find All ----------
   describe('findAll', () => {
     it('Mengembalikan isi dari account user', async () => {
-      const daftar = [mockAccount]
+      const daftar = [mockAccount];
       mockPrismaService.account.findMany.mockResolvedValue(daftar);
 
       const hasil = await service.findAll(mockAccount.userId);
@@ -93,7 +93,7 @@ describe('AccountService', () => {
   //---------- find One ------------
   describe('findOne', () => {
     it('Mengembalikan account jika ditemukan', async () => {
-      const akun = mockAccount
+      const akun = mockAccount;
       mockPrismaService.account.findFirst.mockResolvedValue(akun);
 
       const hasil = await service.findOne('1', 'u1');
