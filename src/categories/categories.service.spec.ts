@@ -4,6 +4,7 @@ import { vi, describe, beforeEach, it, expect } from 'vitest';
 import { CategoriesService } from './categories.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
+
 describe('CategoriesService', () => {
   let service: CategoriesService;
   let prisma: any;

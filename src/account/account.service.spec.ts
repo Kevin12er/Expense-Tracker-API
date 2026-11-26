@@ -3,10 +3,12 @@ import { NotFoundException } from '@nestjs/common';
 import { AccountService } from './account.service.js';
 import { vi, describe, beforeEach, it, expect } from 'vitest';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateAccountDto } from '../account/dto/create-account.dto.js';
+import { PaymentMethod } from '../generated/prisma/enums.js';
+
 
 describe('AccountService', () => {
   let service: AccountService;
-  let prisma: any;
 
   const mockPrismaService = {
     account: {
@@ -22,35 +24,53 @@ describe('AccountService', () => {
     id: 'account-1',
     name: 'Kevin Langga',
     accountNumber: '1234567890',
-    type: 'E-WALLET',
-    userId: 'user-1'
-  }
+    type: PaymentMethod.E_WALLET,
+    userId: 'user-1',
+  };
 
-   beforeEach(async () => {
-      const module: TestingModule = await Test.createTestingModule({
-        providers: [
-          AccountService,
-          {
-            provide: PrismaService,
-            useValue: mockPrismaService,
+  beforeEach(async () => {
+    const module: TestingModule = await Test.createTestingModule({
+      providers: [
+        AccountService,
+        {
+          provide: PrismaService,
+          useValue: mockPrismaService,
+        },
+      ],
+    }).compile();
+
+    service = module.get<AccountService>(AccountService);
+
+    // Reset rekaman panggil mock sebelum setiap tes berjalan
+    vi.clearAllMocks();
+  });
+
+  //--------- create -------------
+  describe('create', () => {
+    const dto: CreateAccountDto = {
+      name: 'Kevin Langga',
+      accountNumber: '1234567890',
+      type: PaymentMethod.E_WALLET,
+    };
+
+    it('Membuat account baru', async () => {
+      mockPrismaService.account.create.mockResolvedValue(mockAccount);
+      const result = await service.create(dto, mockAccount.userId);
+
+      //expect
+      expect(result).toEqual(mockAccount);
+      expect(mockPrismaService.account.create).toHaveBeenCalledWith({
+        data: {
+          name: 'Kevin Langga',
+          accountNumber: '1234567890',
+          type: PaymentMethod.E_WALLET,
+          user: {
+            connect: {
+              id: mockAccount.userId,
+            },
           },
-        ],
-      }).compile();
-  
-      service = module.get<AccountService>(AccountService);
-    
-  
-      // Reset rekaman panggil mock sebelum setiap tes berjalan
-      vi.clearAllMocks();
+        },
+      });
     });
-  
-
-
-
-
-
-
-
-
-
+  });
 });
