@@ -73,4 +73,26 @@ describe('AccountService', () => {
       });
     });
   });
+
+  //--------- find All ----------
+  describe('findAll', () => {
+    it('Mengembalikan isi dari account user', async () =>{
+      const daftar = mockAccount.userId
+      mockPrismaService.account.findMany.mockRejectedValue(daftar)
+
+      const hasil = await service.findAll(mockAccount.userId)
+
+      expect(hasil).toEqual(daftar)
+      expect(mockPrismaService.account.findMany).toHaveBeenCalledWith({
+        where: {
+            userId: mockAccount.userId
+        }
+      })
+    })
+  });
+
+  //---------- find One ------------
+  
+
+
 });

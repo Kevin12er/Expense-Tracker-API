@@ -41,6 +41,7 @@ describe('CategoriesService', () => {
     expect(service).toBeDefined();
   });
 
+ 
   describe('create', () => {
     const mockUserId = 'user-uuid-123';
     const createDto = {
@@ -83,4 +84,8 @@ describe('CategoriesService', () => {
       );
     });
   });
+
+
+
+
 });
