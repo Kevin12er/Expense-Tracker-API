@@ -6,7 +6,6 @@ import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateAccountDto } from '../account/dto/create-account.dto.js';
 import { PaymentMethod } from '../generated/prisma/enums.js';
 
-
 describe('AccountService', () => {
   let service: AccountService;
 
@@ -76,23 +75,96 @@ describe('AccountService', () => {
 
   //--------- find All ----------
   describe('findAll', () => {
-    it('Mengembalikan isi dari account user', async () =>{
-      const daftar = mockAccount.userId
-      mockPrismaService.account.findMany.mockRejectedValue(daftar)
+    it('Mengembalikan isi dari account user', async () => {
+      const daftar = [mockAccount]
+      mockPrismaService.account.findMany.mockResolvedValue(daftar);
 
-      const hasil = await service.findAll(mockAccount.userId)
+      const hasil = await service.findAll(mockAccount.userId);
 
-      expect(hasil).toEqual(daftar)
+      expect(hasil).toEqual(daftar);
       expect(mockPrismaService.account.findMany).toHaveBeenCalledWith({
         where: {
-            userId: mockAccount.userId
-        }
-      })
-    })
+          userId: mockAccount.userId,
+        },
+      });
+    });
   });
 
   //---------- find One ------------
-  
+  describe('findOne', () => {
+    it('Mengembalikan account jika ditemukan', async () => {
+      const akun = mockAccount
+      mockPrismaService.account.findFirst.mockResolvedValue(akun);
 
+      const hasil = await service.findOne('1', 'u1');
+      expect(hasil).toEqual(akun);
+    });
 
+    it('Lempar NotFoundExecption', async () => {
+      mockPrismaService.account.findFirst.mockResolvedValue(null);
+
+      await expect(service.findOne('1', 'u1')).rejects.toThrow(
+        NotFoundException,
+      );
+    });
+  });
+
+  //----------- update --------------
+  describe('Update', () => {
+    it('Mengubah nama account kalau ketemu', async () => {
+      const diubah = { id: '1', name: 'Kevin Langga', userId: 'u1' };
+      mockPrismaService.account.findFirst.mockResolvedValue({ id: '1' });
+      mockPrismaService.account.update.mockResolvedValue(diubah);
+
+      const hasil = await service.update('1', { name: 'Kevin Langga' }, 'u1');
+      expect(hasil).toEqual(diubah);
+      expect(mockPrismaService.account.update).toHaveBeenCalledWith({
+        where: {
+          id: '1',
+          userId: 'u1',
+        },
+        data: {
+          name: 'Kevin Langga',
+        },
+      });
+    });
+
+    it('Lempar NotFoundException jika acc tidak ditemukan', async () => {
+      mockPrismaService.account.findFirst.mockResolvedValue(null);
+
+      await expect(
+        service.update('1', { name: 'Kevin Langga' }, 'u1'),
+      ).rejects.toThrow(NotFoundException);
+
+      expect(mockPrismaService.account.update).not.toHaveBeenCalled();
+    });
+  });
+
+  //----------- Remove ---------------
+  describe('Remove', () => {
+    it('Menghapus account kalau ketemu', async () => {
+      const dihapus = { id: '1', name: 'Kevin Langga', userId: 'u1' };
+      mockPrismaService.account.findFirst.mockResolvedValue({ id: '1' });
+      mockPrismaService.account.delete.mockResolvedValue(dihapus);
+
+      const hasil = await service.remove('1', 'u1');
+
+      expect(hasil).toEqual(dihapus);
+      expect(mockPrismaService.account.delete).toHaveBeenCalledWith({
+        where: {
+          id: '1',
+          userId: 'u1',
+        },
+      });
+    });
+
+    it('Lempar NotFoundException jika acc tidak ditemukan', async () => {
+      mockPrismaService.account.findFirst.mockResolvedValue(null);
+      await expect(service.remove('1', 'u1')).rejects.toThrow(
+        NotFoundException,
+      );
+
+      expect(mockPrismaService.account.delete).not.toHaveBeenCalled();
+    });
+  });
 });
