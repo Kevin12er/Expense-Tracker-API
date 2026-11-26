@@ -59,6 +59,7 @@ report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
 ## md
 development.md
 hermes-skill.md
+unitTest.md
 /src/generated/prisma
 
 # Agent skills (local, not for public repo)
