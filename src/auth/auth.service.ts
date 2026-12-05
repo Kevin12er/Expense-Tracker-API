@@ -2,7 +2,6 @@ import { ConflictException, Injectable, UnauthorizedException } from '@nestjs/co
 import { CreateAuthDto } from './dto/create-auth.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import * as bcrypt from 'bcryptjs';
-import { bytes } from 'stream/consumers';
 import { CreateLoginDto } from './dto/login-auth.dto.js';
 import { JwtService } from '@nestjs/jwt';
 
@@ -34,6 +33,12 @@ export class AuthService {
       },
     });
   }
+
+
+
+
+  //async login dengan argumen createLoginDto menggunakan aturan dari login DTO, edge casenya... jika apakah akun sudah tersedia,
+  //jika sudah tersedia lolos, jika belum arahkan ke register, jika lolos langsung bycrypt.compare
 
   async login(createLoginDto: CreateLoginDto) {
     const isEmailExist = await this.prisma.user.findUnique({
