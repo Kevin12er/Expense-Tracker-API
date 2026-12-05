@@ -1,4 +1,4 @@
-# Dokumentasi Expense Tracker API
+
 
 ## 1. Tentang Proyek
 
@@ -173,7 +173,6 @@ Model yang tersedia:
 2. **Login** (`POST /auth/login`): mengirim `email` dan `password`. Jika valid, server menghasilkan `accessToken` melalui `JwtService.signAsync()` dengan payload `{ sub: userId, email }` dan expired 1 hari. Response berisi `id`, `name`, `email`, dan `accessToken`.
 3. **Mengakses endpoint terproteksi**: client menyertakan header `Authorization: Bearer <accessToken>` pada setiap request. `AuthGuard` memverifikasi token sebelum memproses request.
 
-
 ### Categories (`/categories`)
 
 | Method | Endpoint | Deskripsi |
@@ -304,12 +303,27 @@ npm run format
 
 Aplikasi akan berjalan di port `3000` (atau port dari env `PORT`).
 
-## 10. Catatan
+## Dokumentasi Expense Tracker API
 
-- `PrismaModule` harus diimpor ke setiap modul yang membutuhkan `PrismaService` melalui exports, karena `PrismaService` diexport dari `PrismaModule`.
-- `AuthModule` mengimpor `PrismaModule` (seragam dengan `CategoriesModule` dan `TransactionsModule`), bukan memasang `PrismaService` langsung ke `providers`.
-- Semua ID menggunakan UUID v4.
-- Password di-hash dengan bcrypt sebelum disimpan ke database; response login tidak menyertakan password.
-- `UpdateTransactionDto` memisahkan field relasi (`categoryId`, `accountId`) dari data biasa saat update agar bisa menggunakan `connect` pada Prisma.
-- Entitas `Transaction` dan `Category` di folder `entities/` saat ini masih kosong (hanya class kosong), validasi sebenarnya dilakukan melalui DTO.
-- `JWT_SECRET` harus diatur di file `.env` untuk menandatangani dan memverifikasi token JWT (fallback ke default jika tidak diatur).
+<p align="center">
+  <img src="public/assets/END_POINT.png" alt="Expense Tracker API Endpoints" />
+</p>
+
+## 10. Unit Testing
+
+<p align="center">
+  <img src="public/assets/unit-testing.png" alt="Unit Testing Results" />
+</p>
+
+Uji unit dilakukan menggunakan Vitest. Berikut cara menjalankan test:
+
+```bash
+# Jalankan semua test
+npm run test
+
+# Jalankan test dengan coverage
+npm run test:cov
+
+# Jalankan test e2e
+npm run test:e2e
+```
